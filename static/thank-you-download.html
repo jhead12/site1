@@ -140,12 +140,28 @@
   <script>
     // Extract URL parameters
     const urlParams = new URLSearchParams(window.location.search);
-    const productId = urlParams.get('product_id') || 'free-mpc-kit';
+    // Only fall back to the free kit when this is NOT a ThriveCart order redirect.
+    // A paid order (thrivecart[...] params present) must never silently resolve to the
+    // free Starter Kit; in that case send no product_id and let the Lambda resolve the
+    // product from the verified order.
+    const hasThriveCartOrder = Array.from(urlParams.keys()).some(function (k) {
+      return k.indexOf('thrivecart[') === 0 || k === 'thrivecart_hash';
+    });
+    // ThriveCart sends numeric product IDs; the Lambda expects these slugs.
+    const PRODUCTS = {
+      '20': { slug: 'mpc-wonder-kit', name: 'MPC Wonder Kit', tagline: 'MPC Wonder Kit', size: '1.2 GB' },
+      'mpc-wonder-kit': { slug: 'mpc-wonder-kit', name: 'MPC Wonder Kit', tagline: 'MPC Wonder Kit', size: '1.2 GB' }
+    };
+    const rawProductId = urlParams.get('product_id') ||
+      urlParams.get('thrivecart[product_id]') ||
+      (hasThriveCartOrder ? '' : 'free-mpc-kit');
+    const known = PRODUCTS[rawProductId];
+    const productId = known ? known.slug : rawProductId;
     const orderRef = urlParams.get('order_ref') || '';
     const expirationDays = urlParams.get('expiration_days') || '0.0104';  // Default 15 minutes
-    const productTagline = urlParams.get('product_tagline') || 'free MPC Starter Kit';
-    const productLabel = urlParams.get('product_name') || 'MPC Starter Kit';
-    const fileSize = urlParams.get('file_size') || '53 MB';
+    const productTagline = urlParams.get('product_tagline') || (known ? known.tagline : (productId === 'free-mpc-kit' || !productId ? 'free MPC Starter Kit' : 'download'));
+    const productLabel = urlParams.get('product_name') || (known ? known.name : (productId === 'free-mpc-kit' || !productId ? 'MPC Starter Kit' : 'Kit'));
+    const fileSize = urlParams.get('file_size') || (known ? known.size : '53 MB');
 
     document.getElementById('subtitle').textContent = 'Your ' + productTagline + ' is ready';
     document.getElementById('download-btn-label').textContent = productLabel;
@@ -159,7 +175,7 @@
         // to the Lambda untouched, so it can verify the purchase server-side.
         const rawQuery = window.location.search.replace(/^\?/, '');
 
-        const response = await fetch(LAMBDA_URL + '?product_id=' + encodeURIComponent(productId), {
+        const response = await fetch(LAMBDA_URL + (productId ? '?product_id=' + encodeURIComponent(productId) : ''), {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
