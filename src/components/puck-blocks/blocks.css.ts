@@ -48,7 +48,7 @@ export const featureCard = style({
   padding: theme.space[4],
   borderRadius: theme.radii.large,
   backgroundColor: "rgba(255, 255, 255, 0.04)",
-  border: "1px solid rgba(255, 255, 255, 0.08)",
+  border: "1px solid rgba(255, 255, 255, 0.1)",
   height: "100%",
   transition: "transform 0.2s ease, border-color 0.2s ease",
 
@@ -307,4 +307,238 @@ export const signupError = style({
   gridColumn: "1 / -1",
   color: "#ff8a8a",
   margin: 0,
+})
+
+// ---------------------------------------------------------------------------
+// Busy Works Beats–style layout (promo bar, hero, feature rows)
+// ---------------------------------------------------------------------------
+
+const accent = theme.colors.primary
+const cyan = theme.colors.primary
+
+export const promoBar = style({
+  position: "relative",
+  zIndex: 2,
+  display: "flex",
+  flexWrap: "wrap",
+  justifyContent: "center",
+  alignItems: "center",
+  gap: "12px",
+  padding: "10px 16px",
+  background: accent,
+  color: theme.colors.black,
+  fontWeight: 800,
+  fontSize: "13px",
+  letterSpacing: "0.08em",
+  textTransform: "uppercase",
+  textAlign: "center",
+})
+
+export const promoLink = style({
+  color: theme.colors.black,
+  textDecoration: "underline",
+  textUnderlineOffset: "3px",
+})
+
+export const heroWrap = style({
+  position: "relative",
+  padding: `${theme.space[5]} 0`,
+})
+
+export const heroGrid = style({
+  display: "grid",
+  gap: theme.space[5],
+  alignItems: "center",
+  gridTemplateColumns: "1fr",
+  "@media": {
+    [media.medium]: { gridTemplateColumns: "1.05fr 1fr" },
+  },
+})
+
+export const heroBadge = style({
+  display: "inline-block",
+  padding: "6px 12px",
+  borderRadius: "999px",
+  border: `1px solid ${cyan}`,
+  color: cyan,
+  fontSize: "12px",
+  fontWeight: 700,
+  letterSpacing: "0.14em",
+  textTransform: "uppercase",
+  marginBottom: theme.space[3],
+})
+
+export const heroTitle = style({
+  margin: 0,
+  fontSize: "clamp(2.2rem, 6vw, 4.5rem)",
+  lineHeight: 1.02,
+  fontWeight: 900,
+  textTransform: "uppercase",
+  letterSpacing: "-0.01em",
+  color: theme.colors.text,
+})
+
+export const heroSub = style({
+  margin: `${theme.space[3]} 0 0`,
+  fontSize: "clamp(1rem, 2vw, 1.25rem)",
+  fontWeight: 600,
+  color: accent,
+  letterSpacing: "0.04em",
+})
+
+export const heroText = style({
+  margin: `${theme.space[3]} 0 0`,
+  maxWidth: "52ch",
+  color: theme.colors.muted,
+  lineHeight: 1.6,
+})
+
+export const heroActions = style({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: "12px",
+  marginTop: theme.space[4],
+})
+
+export const btnPrimary = style({
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  minHeight: "48px",
+  padding: "0 26px",
+  borderRadius: "999px",
+  background: accent,
+  color: theme.colors.black,
+  fontWeight: 800,
+  fontSize: "15px",
+  letterSpacing: "0.04em",
+  textTransform: "uppercase",
+  textDecoration: "none",
+  transition: "transform 0.15s ease, box-shadow 0.15s ease",
+  ":hover": {
+    transform: "translateY(-2px)",
+    boxShadow: "0 8px 24px rgba(0, 164, 255, 0.4)",
+  },
+})
+
+export const btnGhost = style([
+  btnPrimary,
+  {
+    background: "transparent",
+    color: theme.colors.text,
+    border: "1px solid rgba(255,255,255,0.35)",
+    ":hover": {
+      transform: "translateY(-2px)",
+      boxShadow: "none",
+      borderColor: cyan,
+      color: cyan,
+    },
+  },
+])
+
+export const heroFrame = style({
+  borderRadius: "20px",
+  overflow: "hidden",
+  border: "1px solid rgba(255,255,255,0.12)",
+  background: theme.colors.black,
+  boxShadow: `0 0 0 1px rgba(0,164,255,0.2), 0 24px 60px rgba(0,0,0,0.6)`,
+})
+
+export const heroFrameImg = style({
+  display: "block",
+  width: "100%",
+  aspectRatio: "16 / 10",
+  objectFit: "cover",
+})
+
+export const rowSection = style({
+  padding: `${theme.space[5]} 0`,
+})
+
+export const rowGrid = style({
+  display: "grid",
+  gap: theme.space[5],
+  alignItems: "center",
+  gridTemplateColumns: "1fr",
+  "@media": {
+    [media.medium]: { gridTemplateColumns: "1fr 1fr" },
+  },
+})
+
+export const rowGridReverse = style({
+  "@media": {
+    [media.medium]: {
+      direction: "rtl",
+    },
+  },
+})
+
+globalStyle(`${rowGridReverse} > *`, { direction: "ltr" })
+
+export const rowKicker = style({
+  color: cyan,
+  fontSize: "12px",
+  fontWeight: 700,
+  letterSpacing: "0.16em",
+  textTransform: "uppercase",
+  marginBottom: "10px",
+})
+
+export const rowTitle = style({
+  margin: 0,
+  fontSize: "clamp(1.8rem, 4vw, 3rem)",
+  lineHeight: 1.05,
+  fontWeight: 900,
+  textTransform: "uppercase",
+  color: theme.colors.text,
+})
+
+export const rowText = style({
+  margin: `${theme.space[3]} 0 0`,
+  color: theme.colors.muted,
+  lineHeight: 1.65,
+  maxWidth: "50ch",
+})
+
+export const rowMedia = style({
+  borderRadius: "18px",
+  overflow: "hidden",
+  border: "1px solid rgba(255,255,255,0.1)",
+  background: "rgba(255,255,255,0.03)",
+  minHeight: "220px",
+})
+
+export const rowMediaImg = style({
+  display: "block",
+  width: "100%",
+  height: "100%",
+  minHeight: "260px",
+  objectFit: "cover",
+})
+
+export const rowMediaPlaceholder = style({
+  minHeight: "260px",
+  display: "grid",
+  placeItems: "center",
+  fontSize: "72px",
+  background: `radial-gradient(circle at 30% 20%, rgba(0,164,255,0.2), transparent 60%), radial-gradient(circle at 80% 80%, rgba(0,164,255,0.12), transparent 55%)`,
+})
+
+export const textStrip = style({
+  display: "flex",
+  alignItems: "center",
+  gap: theme.space[6],
+  flexShrink: 0,
+  color: "rgba(255,255,255,0.7)",
+  fontWeight: 800,
+  fontSize: "20px",
+  letterSpacing: "0.12em",
+  textTransform: "uppercase",
+  whiteSpace: "nowrap",
+})
+
+export const stripBorder = style({
+  borderTop: "1px solid rgba(255,255,255,0.08)",
+  borderBottom: "1px solid rgba(255,255,255,0.08)",
+  background: "rgba(0,0,0,0.6)",
 })
