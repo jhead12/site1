@@ -31,7 +31,7 @@ export default function Head({ title, description, image, pathname }) {
           account, not a per-account subdomain - do not swap this for the
           account's own subdomain. Account/product are set via data attributes
           on each ThriveCartButton instead (see ThriveCartButton.tsx). */}
-      <script async src="//tinder.thrivecart.com/embed/v1/thrivecart.js"></script>
+      <script async src="https://tinder.thrivecart.com/embed/v2/thrivecart.js"></script>
     </>
   )
 }

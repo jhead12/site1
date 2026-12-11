@@ -1,7 +1,7 @@
 import * as React from "react"
 import type { ComponentConfig } from "@measured/puck"
-import { Box, Container, Flex, Heading, Kicker, Section, Subhead, Text } from "../ui"
-import { LinkButtons, linksField } from "./shared"
+import { Container } from "../ui"
+import { linksField } from "./shared"
 import * as styles from "./blocks.css"
 
 export type HeroProps = {
@@ -17,7 +17,7 @@ export type HeroProps = {
 export const Hero: ComponentConfig<HeroProps> = {
   label: "Hero",
   fields: {
-    kicker: { type: "text", label: "Kicker (small label above heading)" },
+    kicker: { type: "text", label: "Badge (small label above heading)" },
     heading: { type: "text", label: "Heading" },
     subhead: { type: "text", label: "Subheading" },
     text: { type: "textarea", label: "Body text" },
@@ -33,32 +33,31 @@ export const Hero: ComponentConfig<HeroProps> = {
     links: [{ text: "Get started", href: "/coaching" }],
   },
   render: ({ kicker, heading, subhead, text, imageUrl, imageAlt, links }) => (
-    <Section>
+    <section className={styles.heroWrap}>
       <Container>
-        <Flex gap={4} variant="responsive">
-          <Box width="half">
-            {imageUrl && (
-              <div className={styles.heroImageWrap}>
-                <img
-                  src={imageUrl}
-                  alt={imageAlt || ""}
-                  className={styles.heroImage}
-                  loading="lazy"
-                />
+        <div className={styles.heroGrid}>
+          <div>
+            {kicker && <span className={styles.heroBadge}>{kicker}</span>}
+            <h1 className={styles.heroTitle}>{heading}</h1>
+            {subhead && <p className={styles.heroSub}>{subhead}</p>}
+            {text && <p className={styles.heroText}>{text}</p>}
+            {links.length > 0 && (
+              <div className={styles.heroActions}>
+                {links.map((l, i) => (
+                  <a key={`${l.href}-${i}`} href={l.href} className={i === 0 ? styles.btnPrimary : styles.btnGhost}>
+                    {l.text}
+                  </a>
+                ))}
               </div>
             )}
-          </Box>
-          <Box width="half">
-            <Heading as="h1">
-              {kicker && <Kicker>{kicker}</Kicker>}
-              {heading}
-            </Heading>
-            {subhead && <Subhead as="h2">{subhead}</Subhead>}
-            {text && <Text as="p">{text}</Text>}
-            <LinkButtons links={links} />
-          </Box>
-        </Flex>
+          </div>
+          {imageUrl && (
+            <div className={styles.heroFrame}>
+              <img src={imageUrl} alt={imageAlt || ""} className={styles.heroFrameImg} />
+            </div>
+          )}
+        </div>
       </Container>
-    </Section>
+    </section>
   ),
 }

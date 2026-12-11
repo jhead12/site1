@@ -7,10 +7,19 @@
   },
   "content": [
     {
+      "type": "PromoBar",
+      "props": {
+        "id": "PromoBar-home-1",
+        "text": "Free: MPC Quickstart Kit — 6 drum kits + templates",
+        "linkText": "Get it now",
+        "href": "#quickstart-kit"
+      }
+    },
+    {
       "type": "Hero",
       "props": {
         "id": "Hero-home-1",
-        "kicker": "MPC + DAW workflows",
+        "kicker": "Free MPC Quickstart Kit",
         "heading": "Make your MPC and your DAW work together",
         "subhead": "Step-by-step setups for FL Studio, Pro Tools, Ableton & Reason",
         "text": "I'm J. Eldon, a producer and audio engineer. I show you how to sync, route and record between your MPC and your DAW, then how to mix your beats so they sound finished.",
@@ -24,6 +33,103 @@
           {
             "text": "Watch the tutorials",
             "href": "/videos"
+          }
+        ]
+      }
+    },
+    {
+      "type": "LogoMarquee",
+      "props": {
+        "id": "LogoMarquee-home-1",
+        "kicker": "",
+        "heading": "",
+        "speed": "medium",
+        "logos": [],
+        "textItems": [
+          {
+            "label": "Akai MPC"
+          },
+          {
+            "label": "FL Studio"
+          },
+          {
+            "label": "Pro Tools"
+          },
+          {
+            "label": "Ableton Live"
+          },
+          {
+            "label": "Reason"
+          },
+          {
+            "label": "Network MIDI"
+          },
+          {
+            "label": "Stem Mixing"
+          },
+          {
+            "label": "Mastering"
+          }
+        ]
+      }
+    },
+    {
+      "type": "FeatureRow",
+      "props": {
+        "id": "FeatureRow-home-1",
+        "kicker": "MPC + DAW integration",
+        "heading": "Sync, route and record without the headaches",
+        "text": "Transport sync, Network MIDI, USB audio and routing for FL Studio, Pro Tools, Ableton and Reason, shown step by step.",
+        "imageUrl": "https://i.ytimg.com/vi/f_s-jVQU_pI/maxresdefault.jpg",
+        "imageAlt": "Synchronizing MPC X with Pro Tools",
+        "imageSide": "right",
+        "links": [
+          {
+            "text": "Watch the tutorials",
+            "href": "/videos"
+          }
+        ]
+      }
+    },
+    {
+      "type": "FeatureGrid",
+      "props": {
+        "id": "FeatureGrid-home-1",
+        "kicker": "What you'll learn",
+        "heading": "Built for MPC producers who also use a DAW",
+        "text": "",
+        "items": [
+          {
+            "icon": "🔌",
+            "heading": "MPC + DAW integration",
+            "text": "Transport sync, Network MIDI, USB audio and routing for FL Studio, Pro Tools, Ableton and Reason."
+          },
+          {
+            "icon": "🥁",
+            "heading": "MPC workflow",
+            "text": "Kits, sequences, sampling and arranging, so ideas turn into finished songs."
+          },
+          {
+            "icon": "🎚️",
+            "heading": "Mixing MPC beats",
+            "text": "Stems out of the MPC and into a real mix: gain staging, bus processing and loudness for streaming."
+          }
+        ]
+      }
+    },
+    {
+      "type": "FeatureRow",
+      "props": {
+        "id": "FeatureRow-home-2",
+        "kicker": "Mixing & mastering",
+        "heading": "Stems out of the MPC and into a real mix",
+        "text": "Gain staging, bus processing and loudness for streaming, so your beats sound finished.",
+        "emoji": "🎚️",
+        "imageSide": "left",
+        "links": [
+          {
+            "text": "Mixing & mastering",
+            "href": "/mixing-mastering"
           }
         ]
       }
@@ -52,32 +158,6 @@
         "source": "home-quickstart",
         "fallbackUrl": "https://winning.jeldonmusic.com/mpc-quickstart-kit/",
         "anchor": "quickstart-kit"
-      }
-    },
-    {
-      "type": "FeatureGrid",
-      "props": {
-        "id": "FeatureGrid-home-1",
-        "kicker": "What you'll learn",
-        "heading": "Built for MPC producers who also use a DAW",
-        "text": "",
-        "items": [
-          {
-            "icon": "🔌",
-            "heading": "MPC + DAW integration",
-            "text": "Transport sync, Network MIDI, USB audio and routing for FL Studio, Pro Tools, Ableton and Reason."
-          },
-          {
-            "icon": "🥁",
-            "heading": "MPC workflow",
-            "text": "Kits, sequences, sampling and arranging, so ideas turn into finished songs."
-          },
-          {
-            "icon": "🎚️",
-            "heading": "Mixing MPC beats",
-            "text": "Stems out of the MPC and into a real mix: gain staging, bus processing and loudness for streaming."
-          }
-        ]
       }
     },
     {

@@ -7,6 +7,7 @@ export type LogoMarqueeProps = {
   kicker?: string
   heading?: string
   speed: "slow" | "medium" | "fast"
+  textItems?: { label: string }[]
   logos: { imageUrl: string; alt: string; href?: string }[]
 }
 
@@ -30,6 +31,13 @@ export const LogoMarquee: ComponentConfig<LogoMarqueeProps> = {
         { label: "Fast", value: "fast" },
       ],
     },
+    textItems: {
+      type: "array",
+      label: "Text items (used when no logos)",
+      arrayFields: { label: { type: "text", label: "Label" } },
+      defaultItemProps: { label: "Item" },
+      getItemSummary: (i) => i.label || "Item",
+    },
     logos: {
       type: "array",
       label: "Logos",
@@ -47,10 +55,11 @@ export const LogoMarquee: ComponentConfig<LogoMarqueeProps> = {
     speed: "medium",
     logos: [],
   },
-  render: ({ kicker, heading, speed, logos }) => {
-    if (!logos.length) return null
+  render: ({ kicker, heading, speed, logos = [], textItems = [] }) => {
+    if (!logos.length && !textItems.length) return null
     // Duplicate the list so the CSS animation can loop seamlessly at -50%.
     const looped = [...logos, ...logos]
+    const textLooped = [...textItems, ...textItems]
 
     return (
       <Section paddingY={4}>
@@ -65,6 +74,12 @@ export const LogoMarquee: ComponentConfig<LogoMarqueeProps> = {
           )}
           <div className={styles.marqueeViewport}>
             <div className={trackClassBySpeed[speed] || styles.marqueeTrackMedium}>
+              {textLooped.map((t, i) => (
+                <div className={styles.textStrip} key={`${t.label}-${i}`}>
+                  <span>{t.label}</span>
+                  <span aria-hidden="true" style={{ color: "#00a4ff" }}>✦</span>
+                </div>
+              ))}
               {looped.map((logo, i) => {
                 const img = (
                   <img

@@ -10,6 +10,8 @@ import { VideoEmbed, type VideoEmbedProps } from "../../components/puck-blocks/V
 import { MatrixSection, type MatrixSectionProps } from "../../components/puck-blocks/MatrixSection"
 import { RichText, type RichTextProps } from "../../components/puck-blocks/RichText"
 import { Spacer, type SpacerProps } from "../../components/puck-blocks/Spacer"
+import { PromoBar, type PromoBarProps } from "../../components/puck-blocks/PromoBar"
+import { FeatureRow, type FeatureRowProps } from "../../components/puck-blocks/FeatureRow"
 import { EmailSignup, type EmailSignupProps } from "../../components/puck-blocks/EmailSignup"
 
 export type Components = {
@@ -24,6 +26,8 @@ export type Components = {
   RichText: RichTextProps
   Spacer: SpacerProps
   EmailSignup: EmailSignupProps
+  PromoBar: PromoBarProps
+  FeatureRow: FeatureRowProps
 }
 
 export type RootProps = {
@@ -46,7 +50,7 @@ export const config: Config<{ components: Components; root: { props: RootProps }
   categories: {
     layout: {
       title: "Layout",
-      components: ["Hero", "CtaBanner", "MatrixSection", "Spacer"],
+      components: ["PromoBar", "Hero", "FeatureRow", "CtaBanner", "MatrixSection", "Spacer"],
     },
     content: {
       title: "Content",
@@ -73,6 +77,8 @@ export const config: Config<{ components: Components; root: { props: RootProps }
     RichText,
     Spacer,
     EmailSignup,
+    PromoBar,
+    FeatureRow,
   },
 }
 
